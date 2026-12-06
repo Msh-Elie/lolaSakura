@@ -6,7 +6,7 @@
   <title>Lola</title>
   <meta name="description" content="Découvrez mon profil.">
   <meta name="theme-color" content="#000000">
-  
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -28,7 +28,7 @@
       flex-direction: column;
     }
 
-    /* ─── FOND FLOU (Motif) ─── */
+    /* ─── FOND FLOU ─── */
     .bg-blur {
       position: fixed;
       inset: 0;
@@ -58,13 +58,13 @@
       flex-direction: column;
     }
 
-    /* ─── COVER : Uniquement la moitié supérieure ─── */
+    /* ─── COVER ─── */
     .cover {
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
       background: #000;
-      height: 420px; /* Hauteur fixe pour couper la partie inférieure */
+      height: 420px;
     }
 
     .cover img.cover-photo {
@@ -73,7 +73,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center; /* Aligne le haut de l'image */
+      object-position: top center;
     }
 
     .cover::after {
@@ -90,7 +90,7 @@
       z-index: 2;
     }
 
-    /* ─── Badge Online en haut à gauche ─── */
+    /* ─── Badge Online ─── */
     .status-badge {
       position: absolute;
       top: 16px;
@@ -106,13 +106,13 @@
       font-size: 12px;
       color: #fff;
       font-weight: 500;
-      z-index: 5; /* Au-dessus du dégradé */
+      z-index: 5;
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
-      background-color: #4ade80; /* Vert vif */
+      background-color: #4ade80;
       border-radius: 50%;
     }
 
@@ -152,43 +152,8 @@
     .username {
       font-size: 15px;
       color: rgba(255,255,255,0.8);
-      margin-bottom: 16px; /* Espace avec le bas de l'image */
+      margin-bottom: 16px;
       text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
-    }
-
-    /* ─── Socials (Ancien motif) ─── */
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      padding: 16px 16px 0;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 5;
-    }
-
-    .social-btn {
-      width: 42px; 
-      height: 42px;
-      border-radius: 50%;
-      background: #1a1a1a; 
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      flex-shrink: 0;
-      color: #fff;
-      transition: background-color 0.2s ease, transform 0.15s;
-    }
-    .social-btn:hover { 
-      background: #2a2a2a; 
-      transform: scale(1.1); 
-    }
-    .social-btn svg {
-      width: 20px; 
-      height: 20px;
-      fill: currentColor; 
-      display: block;
     }
 
     /* ─── Compteur d'abonnés ─── */
@@ -198,17 +163,16 @@
       font-size: 14px;
       font-weight: 600;
       margin-top: 20px;
-      margin-bottom: 0; 
       width: 100%;
     }
 
-    /* ─── ZONE CENTRALE : avec espacement ─── */
+    /* ─── ZONE CENTRALE ─── */
     .main-content {
       flex: 1;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 40px 16px 28px; /* Espacement au dessus du bouton Telegram */
+      padding: 28px 16px 28px;
     }
 
     .cards-stack {
@@ -218,28 +182,25 @@
       width: 100%;
     }
 
-    /* ─── CARTE TELEGRAM (bleu) ─── */
-    .telegram-card {
+    /* ─── CARTE RÉSEAU SOCIAL (base commune) ─── */
+    .social-card {
       display: flex;
       align-items: center;
       gap: 14px;
       width: 100%;
       padding: 16px 18px;
       border-radius: 22px;
-      background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
       border: 1.5px solid rgba(255,255,255,0.18);
       text-decoration: none;
       color: #fff;
-      box-shadow: 0 12px 32px rgba(42,171,238,0.35);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .telegram-card:hover {
+    .social-card:hover {
       transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 18px 44px rgba(42,171,238,0.5);
     }
 
-    .tg-icon {
+    .sc-icon {
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -250,19 +211,19 @@
       flex-shrink: 0;
     }
 
-    .tg-icon svg {
+    .sc-icon svg {
       width: 24px;
       height: 24px;
       fill: #fff;
     }
 
-    .tg-text {
+    .sc-text {
       flex: 1;
       min-width: 0;
       text-align: left;
     }
 
-    .tg-text h3 {
+    .sc-text h3 {
       font-size: 17px;
       font-weight: 700;
       margin-bottom: 3px;
@@ -270,26 +231,85 @@
       line-height: 1.2;
     }
 
-    .tg-text p {
+    .sc-text p {
       font-size: 13px;
       color: rgba(255,255,255,0.9);
       font-weight: 500;
     }
 
-    .tg-arrow {
+    .sc-arrow {
       width: 22px;
       height: 22px;
       flex-shrink: 0;
       opacity: 0.95;
     }
 
-    .tg-arrow svg {
+    .sc-arrow svg {
       width: 100%;
       height: 100%;
       stroke: #fff;
     }
 
-    /* ─── FOOTER / COPYRIGHT ─── */
+    /* ─── Telegram : bleu ─── */
+    .social-card.telegram {
+      background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+      box-shadow: 0 12px 32px rgba(42,171,238,0.35);
+    }
+    .social-card.telegram:hover { box-shadow: 0 18px 44px rgba(42,171,238,0.5); }
+
+    /* ─── Instagram : dégradé jaune → rose → violet ─── */
+    .social-card.instagram {
+      background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 55%, #FCB045 100%);
+      border: 1.5px solid #E1306C;
+      box-shadow: 0 12px 32px rgba(253,29,29,0.3);
+    }
+    .social-card.instagram:hover { box-shadow: 0 18px 44px rgba(253,29,29,0.45); }
+    .social-card.instagram .sc-icon { background: rgba(255,255,255,0.2); }
+
+    /* Instagram cosplay : même famille, sens inversé et plus violet / rose */
+    .social-card.instagram.cosplay {
+      background: linear-gradient(135deg, #405DE6 0%, #833AB4 35%, #C13584 70%, #E1306C 100%);
+      border: 1.5px solid #833AB4;
+      box-shadow: 0 12px 32px rgba(131,58,180,0.4);
+    }
+    .social-card.instagram.cosplay:hover { box-shadow: 0 18px 44px rgba(131,58,180,0.55); }
+
+    /* ─── TikTok : noir, liseré dégradé cyan → rose ─── */
+    .social-card.tiktok {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#0d0d0d, #000) padding-box,
+        linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%) border-box;
+      box-shadow: 0 10px 30px rgba(254,44,85,0.28), 0 0 26px rgba(37,244,238,0.18);
+    }
+    .social-card.tiktok:hover {
+      box-shadow: 0 16px 42px rgba(254,44,85,0.45), 0 0 34px rgba(37,244,238,0.3);
+    }
+    .social-card.tiktok .sc-icon { background: rgba(255,255,255,0.1); }
+    .social-card.tiktok .sc-icon svg {
+      fill: #fff;
+      filter: drop-shadow(-1.5px -1px 0 #25F4EE) drop-shadow(1.5px 1px 0 #FE2C55);
+    }
+
+    /* ─── Threads : noir / gris profond ─── */
+    .social-card.threads {
+      background: linear-gradient(135deg, #262626 0%, #0a0a0a 100%);
+      border-color: rgba(255,255,255,0.22);
+      box-shadow: 0 12px 32px rgba(255,255,255,0.08);
+    }
+    .social-card.threads:hover { box-shadow: 0 18px 44px rgba(255,255,255,0.16); }
+
+    /* ─── X : noir pur, liseré blanc ─── */
+    .social-card.x {
+      background: #000;
+      border-color: rgba(255,255,255,0.55);
+      box-shadow: 0 12px 32px rgba(255,255,255,0.1);
+    }
+    .social-card.x:hover { box-shadow: 0 18px 44px rgba(255,255,255,0.2); }
+    .social-card.x .sc-icon { background: #fff; }
+    .social-card.x .sc-icon svg { fill: #000; width: 21px; height: 21px; }
+
+    /* ─── FOOTER ─── */
     .page-footer {
       display: flex;
       align-items: center;
@@ -297,7 +317,7 @@
       padding: 20px 0 24px;
       flex-shrink: 0;
     }
-    
+
     .copyright {
       color: #71717a;
       font-size: 12px;
@@ -312,7 +332,7 @@
       }
       .page { min-height: 100dvh; }
       .cover-name-row h1 { font-size: 38px; }
-      .cover { height: 350px; } /* Hauteur réduite sur mobile */
+      .cover { height: 350px; }
     }
   </style>
 </head>
@@ -320,24 +340,15 @@
 
 <div class="page">
 
-  <!-- Fond flou (Motif) -->
-  <img
-    class="bg-blur"
-    src="assert/pp.jpeg"
-    alt=""
-  >
+  <!-- Fond flou -->
+  <img class="bg-blur" src="assert/pp.jpeg" alt="">
 
   <div class="card">
 
-    <!-- COVER : Uniquement la partie supérieure -->
+    <!-- COVER -->
     <div class="cover">
-      <img
-        class="cover-photo"
-        src="assert/pp.jpeg"
-        alt="Lola cover"
-      >
-      
-      <!-- NOUVEAU BADGE ONLINE (Coin supérieur gauche) -->
+      <img class="cover-photo" src="assert/pp.jpeg" alt="Lola cover">
+
       <div class="status-badge">
         <div class="status-dot"></div>
         Online
@@ -356,52 +367,100 @@
       </div>
     </div>
 
-    <!-- SOCIALS -->
-    <div class="socials">
-      <!-- Instagram -->
-      <a class="social-btn" href="https://www.instagram.com/callme.loola" target="_blank" rel="nofollow noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-      </a>
-
-      <!-- Threads -->
-      <a class="social-btn" href="https://www.threads.com/@callme.loola" target="_blank" rel="nofollow noopener noreferrer" aria-label="Threads">
-        <svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
-      </a>
-
-      <!-- TikTok -->
-      <a class="social-btn" href="https://www.tiktok.com/@callme.loola" target="_blank" rel="nofollow noopener noreferrer" aria-label="TikTok">
-        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.61-5.56-.02-.33-.02-.67-.01-1 0-3.22 2.02-6.16 5.06-7.18 1.13-.38 2.34-.51 3.52-.37v4.02c-.53-.12-1.08-.11-1.6.03-1.39.37-2.5 1.63-2.63 3.08-.02.28-.03.56-.01.84.15 1.63 1.5 3.02 3.14 3.17 1.3.12 2.59-.57 3.23-1.7.36-.63.49-1.35.47-2.07-.02-4.9 0-9.79-.01-14.68z"/></svg>
-      </a>
-    </div>
-
     <!-- Compteur d'abonnés -->
     <p class="followers">590 Total Followers</p>
 
-    <!-- ZONE CENTRALE : Carte Telegram -->
+    <!-- ZONE CENTRALE : cartes réseaux -->
     <div class="main-content">
       <div class="cards-stack">
-        <a
-          class="telegram-card"
-          href="https://t.me/lolaSakura"
-          target="_blank"
-          rel="nofollow noopener noreferrer"
-          data-label="Telegram"
-        >
-          <div class="tg-icon">
+
+        <!-- Telegram -->
+        <a class="social-card telegram" href="https://t.me/lolaSakura" target="_blank" rel="nofollow noopener noreferrer" data-label="Telegram">
+          <div class="sc-icon">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
           </div>
-          <div class="tg-text">
+          <div class="sc-text">
             <h3>Jardin secret 🔥</h3>
             <p>Rejoins-moi sur Telegram</p>
           </div>
-          <div class="tg-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </a>
+
+        <!-- Instagram -->
+        <a class="social-card instagram" href="https://www.instagram.com/callme.loola" target="_blank" rel="nofollow noopener noreferrer" data-label="Instagram">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="sc-text">
+            <h3>Instagram</h3>
+            <p>Mon compte principal</p>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <!-- Instagram cosplay -->
+        <a class="social-card instagram cosplay" href="https://www.instagram.com/lolaa_cosplay" target="_blank" rel="nofollow noopener noreferrer" data-label="Instagram Cosplay">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="sc-text">
+            <h3>Instagram Cosplay 🎭</h3>
+            <p>Mes cosplays et transformations</p>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <!-- TikTok (désactivé pour l'instant : retire ce commentaire pour le réactiver)
+        <a class="social-card tiktok" href="https://www.tiktok.com/@callme.loola" target="_blank" rel="nofollow noopener noreferrer" data-label="TikTok">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.61-5.56-.02-.33-.02-.67-.01-1 0-3.22 2.02-6.16 5.06-7.18 1.13-.38 2.34-.51 3.52-.37v4.02c-.53-.12-1.08-.11-1.6.03-1.39.37-2.5 1.63-2.63 3.08-.02.28-.03.56-.01.84.15 1.63 1.5 3.02 3.14 3.17 1.3.12 2.59-.57 3.23-1.7.36-.63.49-1.35.47-2.07-.02-4.9 0-9.79-.01-14.68z"/></svg>
+          </div>
+          <div class="sc-text">
+            <h3>TikTok</h3>
+            <p>Mes vidéos du moment</p>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+        -->
+
+        <!-- Threads -->
+        <a class="social-card threads" href="https://www.threads.com/@callme.loola" target="_blank" rel="nofollow noopener noreferrer" data-label="Threads">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+          </div>
+          <div class="sc-text">
+            <h3>Threads</h3>
+            <p>Discute avec moi</p>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <!-- X -->
+        <a class="social-card x" href="https://x.com/loiacosplay?s=11" target="_blank" rel="nofollow noopener noreferrer" data-label="X">
+          <div class="sc-icon">
+            <svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </div>
+          <div class="sc-text">
+            <h3>X</h3>
+            <p>Suis-moi sur X</p>
+          </div>
+          <div class="sc-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
       </div>
     </div>
 
