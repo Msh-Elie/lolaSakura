@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Juicylilie</title>
-  <meta name="description" content="Discover my profile.">
+  <title>Lola</title>
+  <meta name="description" content="Découvrez mon profil.">
   <meta name="theme-color" content="#000000">
-
-
+  
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
+      min-height: 100dvh;
       background: #000;
       font-family: Arial, sans-serif;
       color: #fff;
@@ -21,12 +21,14 @@
 
     .page {
       min-height: 100vh;
+      min-height: 100dvh;
       position: relative;
-      padding-top: 1rem;
-      padding-bottom: 2rem;
       background: #000;
+      display: flex;
+      flex-direction: column;
     }
 
+    /* ─── FOND FLOU (Motif) ─── */
     .bg-blur {
       position: fixed;
       inset: 0;
@@ -51,21 +53,27 @@
       border-radius: 24px;
       overflow: hidden;
       min-height: 80vh;
+      min-height: 80dvh;
+      display: flex;
+      flex-direction: column;
     }
 
+    /* ─── COVER : Uniquement la moitié supérieure ─── */
     .cover {
       position: relative;
-      height: 295px;
       overflow: hidden;
-      line-height: 0;
+      flex-shrink: 0;
+      background: #000;
+      height: 420px; /* Hauteur fixe pour couper la partie inférieure */
     }
 
     .cover img.cover-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: center 100%;
+      object-position: top center; /* Aligne le haut de l'image */
     }
 
     .cover::after {
@@ -74,20 +82,45 @@
       inset: 0;
       background: linear-gradient(to top,
         #000 0%,
-        rgba(0,0,0,0.92) 5%,
-        rgba(0,0,0,0.75) 15%,
-        rgba(0,0,0,0.4) 30%,
-        transparent 55%
+        rgba(0,0,0,0.7) 8%,
+        rgba(0,0,0,0.25) 22%,
+        transparent 40%
       );
       pointer-events: none;
       z-index: 2;
+    }
+
+    /* ─── Badge Online en haut à gauche ─── */
+    .status-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #fff;
+      font-weight: 500;
+      z-index: 5; /* Au-dessus du dégradé */
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #4ade80; /* Vert vif */
+      border-radius: 50%;
     }
 
     .cover-info {
       position: absolute;
       bottom: 0; left: 0;
       width: 100%;
-      padding: 0 16px 0;
+      padding: 0 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -98,7 +131,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 4px;
     }
 
     .cover-name-row h1 {
@@ -116,446 +149,170 @@
       flex-shrink: 0;
     }
 
-    .online-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #fff;
-      border-radius: 999px;
-      padding: 6px 16px 6px 12px;
-      margin: 0 0 26px;
+    .username {
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 16px; /* Espace avec le bas de l'image */
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
     }
 
-    .dot-wrap { position: relative; width: 12px; height: 12px; flex-shrink: 0; }
-    .dot {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: rgb(34,197,94);
-    }
-    .dot-ping {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: rgb(34,197,94);
-      opacity: 0.7;
-      animation: ping 2s cubic-bezier(0,0,0.8,1) infinite;
-    }
-    @keyframes ping {
-      0%   { transform: scale(1); opacity: 0.7; }
-      75%, 100% { transform: scale(2.2); opacity: 0; }
-    }
-    .online-badge span {
-      color: #1f2937;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* ─── Calque au-dessus du dégradé noir de la cover ─── */
+    /* ─── Socials (Ancien motif) ─── */
     .socials {
-      position: relative;
-      z-index: 5;
       display: flex;
       justify-content: center;
-      gap: 10px;
-      padding: 0 16px 28px;
+      gap: 12px;
+      padding: 16px 16px 0;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
     }
 
     .social-btn {
-      position: relative;
-      z-index: 1;
-      width: 34px; height: 34px;
+      width: 42px; 
+      height: 42px;
       border-radius: 50%;
-      background: #fff;
+      background: #1a1a1a; 
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       flex-shrink: 0;
-      transition: transform 0.15s;
+      color: #fff;
+      transition: background-color 0.2s ease, transform 0.15s;
     }
-    .social-btn:hover { transform: scale(1.12); }
-    .social-btn img {
-      width: 18px; height: 18px;
-      object-fit: contain;
+    .social-btn:hover { 
+      background: #2a2a2a; 
+      transform: scale(1.1); 
+    }
+    .social-btn svg {
+      width: 20px; 
+      height: 20px;
+      fill: currentColor; 
       display: block;
     }
 
-    .countdown-banner {
-      margin: 0 16px 20px;
-      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
-      border: 1.5px solid #333;
-      border-radius: 20px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    /* ─── Compteur d'abonnés ─── */
+    .followers {
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 0; 
+      width: 100%;
     }
 
-    .countdown-left {
+    /* ─── ZONE CENTRALE : avec espacement ─── */
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px 28px; /* Espacement au dessus du bouton Telegram */
+    }
+
+    .cards-stack {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 14px;
+      width: 100%;
+    }
+
+    /* ─── CARTE TELEGRAM (bleu) ─── */
+    .telegram-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(42,171,238,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .telegram-card:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 44px rgba(42,171,238,0.5);
+    }
+
+    .tg-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tg-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .tg-text {
       flex: 1;
       min-width: 0;
+      text-align: left;
     }
 
-    .countdown-label {
-      font-size: 10px;
+    .tg-text h3 {
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ff4d4d;
-      white-space: nowrap;
+      margin-bottom: 3px;
+      color: #fff;
+      line-height: 1.2;
     }
 
-    .countdown-digits {
-      display: flex;
-      align-items: center;
-      gap: 3px;
+    .tg-text p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+
+    .tg-arrow {
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
+      opacity: 0.95;
     }
 
-    .cd-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
+    .tg-arrow svg {
+      width: 100%;
+      height: 100%;
+      stroke: #fff;
     }
 
-    .cd-box {
-      background: #000;
-      border: 1.5px solid #333;
-      border-radius: 8px;
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-    }
-
-    .cd-label {
-      font-size: 8px;
-      color: #666;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .cd-sep {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ff4d4d;
-      margin-bottom: 14px;
-      line-height: 1;
-    }
-
-    .links-grid {
-      padding: 0 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .link-card {
-      height: 180px;
-      position: relative;
-      border-radius: 46px;
-      overflow: hidden;
-      border: 3px solid rgb(126,126,126);
-      background: #111;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: block;
-      text-decoration: none;
-      /* ─── FIX MOBILE : force un vrai clipping du flou ─── */
-      isolation: isolate;
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
-    }
-
-    .link-card:hover {
-      transform: scale(1.02);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    }
-
-    .link-card img.card-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center 100%;
-      transform: scale(1);
-      transition: filter 0.3s, transform 0.3s;
-      /* ─── FIX MOBILE : force l'image dans sa propre couche ─── */
-      transform-origin: center center;
-      will-change: filter, transform;
-    }
-
-    .link-card .card-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.5), transparent);
-      opacity: 0.8;
-      z-index: 1;
-      transition: filter 0.3s;
-    }
-
-    .link-card .card-text {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      z-index: 2;
-      padding-bottom: 14px;
-      text-align: center;
-      transition: filter 0.3s;
-    }
-
-    .link-card h3 {
-      font-size: 21px;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .link-card p {
-      font-size: 15px;
-      color: #d1d5db;
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    /* ─── OVERLAY SENSIBLE ─── */
-    .sensitive-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-    }
-
-    .sensitive-badge {
-      background: #000000;
-      color: #ffffff;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .sensitive-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-    /* ─── ÉTAT FLOUTÉ ─── */
-    .link-card.revealed .card-bg {
-      filter: blur(12px);
-      transform: scale(1.15); /* pousse les bords flous hors du cadre */
-    }
-
-    .link-card.revealed .card-gradient,
-    .link-card.revealed .card-text {
-      filter: blur(12px);
-    }
-
-    .link-card.revealed .sensitive-overlay {
-      display: flex;
-    }
-
-    /* ─── Shake dédié au petit bouton rond Reveal ───
-       Rotation ample (±12°) + scale marqué + halo rouge qui pulse
-       pour être réellement visible sur 34 px. */
-    @keyframes shake-reveal {
-      0%   {
-        transform: translateZ(0) rotate(0deg) scale(1);
-        box-shadow: 0 0 0 0 rgba(255,77,77,0.75);
-      }
-      6%   { transform: translateZ(0) rotate(-12deg) scale(1.18); }
-      12%  { transform: translateZ(0) rotate(12deg)  scale(1.18); }
-      18%  { transform: translateZ(0) rotate(-10deg) scale(1.15); }
-      24%  { transform: translateZ(0) rotate(10deg)  scale(1.15); }
-      30%  { transform: translateZ(0) rotate(0deg)   scale(1.05); }
-      45%  {
-        transform: translateZ(0) rotate(0deg) scale(1);
-        box-shadow: 0 0 0 10px rgba(255,77,77,0);
-      }
-      100% {
-        transform: translateZ(0) rotate(0deg) scale(1);
-        box-shadow: 0 0 0 0 rgba(255,77,77,0);
-      }
-    }
-
-    .social-btn.shake {
-      animation: shake-reveal 2s ease-in-out infinite;
-      will-change: transform, box-shadow;
-    }
-
-    /* Au survol : pause + zoom 1.12 comme les autres boutons sociaux */
-    .social-btn.shake:hover {
-      animation: none;
-      transform: translateZ(0) scale(1.12);
-      box-shadow: none;
-    }
-
+    /* ─── FOOTER / COPYRIGHT ─── */
     .page-footer {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      font-size: 12px;
-      opacity: 0.15;
-      color: rgba(255,255,255,0.9);
       padding: 20px 0 24px;
+      flex-shrink: 0;
     }
-    .page-footer a { color: inherit; text-decoration: underline; }
-
-
-    /* ─── MODALE ÂGE + VÉRIFICATION ─── */
-    .gate {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(0,0,0,0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-    .gate.open { display: flex; }
-    .gate-step { display: none; width: 100%; }
-    .gate-step.active { display: block; animation: gate-in 0.22s ease-out; }
-    @keyframes gate-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-    .gate-box {
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-      background: #000;
-      border: 3px solid rgb(126,126,126);
-      border-radius: 40px;
-      padding: 30px 24px 24px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-    }
-    .gate-icon {
-      width: 52px; height: 52px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #fff;
-      color: #000;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 17px;
-    }
-    .gate-box h2 { font-size: 24px; font-weight: 600; margin-bottom: 10px; }
-    .gate-box p { font-size: 14px; line-height: 1.5; color: #b5b5b5; }
-    .gate-question { margin: 20px 0 14px; font-size: 17px; font-weight: 600; color: #fff; }
-    .gate-actions { display: flex; flex-direction: column; gap: 10px; }
-    .gate-btn {
-      appearance: none;
-      border: 0;
-      border-radius: 999px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.15s;
-    }
-    .gate-btn:active { transform: scale(0.98); }
-    .gate-btn.primary { background: #fff; color: #000; }
-    .gate-btn.secondary { background: #000; color: #fff; border: 2px solid rgb(126,126,126); }
-    .gate-close {
-      margin-top: 14px;
-      background: none; border: 0;
-      color: #777; font-size: 13px; cursor: pointer;
-      text-decoration: underline; font-family: inherit;
+    
+    .copyright {
+      color: #71717a;
+      font-size: 12px;
     }
 
-    /* Étape "Just checking..." */
-    .check-box {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      background: #000;
-      border: 3px solid rgb(126,126,126);
-      border-radius: 40px;
-      padding: 32px 24px 24px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-    }
-    .check-box h2 { font-size: 26px; font-weight: 600; margin-bottom: 10px; color: #fff; }
-    .check-box > p { font-size: 15px; line-height: 1.5; color: #a1a1aa; margin-bottom: 22px; }
-    .ts-wrap {
-      min-height: 65px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #ts-widget { width: 100%; }
-    .ts-loading { color: #a1a1aa; font-size: 13px; }
-    .check-msg {
-      min-height: 20px;
-      margin: 14px 0 4px;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-    .check-msg.error { color: #ff6b6b; }
-    .check-msg.ok { color: #4ade80; }
-    .btn-main {
-      width: 100%;
-      margin-top: 8px;
-      appearance: none;
-      border: 0;
-      border-radius: 999px;
-      padding: 15px 16px;
-      background: #fff;
-      color: #000;
-      font-size: 16px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .btn-main:active:not(:disabled) { transform: scale(0.98); }
-    .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .splash {
-      position: fixed; inset: 0; z-index: 100; background: #000; color: #fff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 26px; padding: 0 24px 6vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      transition: opacity 0.35s ease;
-    }
-    .splash[hidden] { display: none; }
-    .splash.out { opacity: 0; pointer-events: none; }
-    .splash-avatar {
-      width: 154px; height: 154px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #fff; display: block;
-    }
-    .splash-name { font-size: 25px; font-weight: 400; letter-spacing: 0.2px; }
-    .splash-btn {
-      appearance: none; width: min(78vw, 290px); padding: 17px 20px;
-      background: #2f2f2f; color: #fff; border: 1px solid #5a5a5a; border-radius: 999px;
-      font: inherit; font-size: 17px; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .splash-btn:active { background: #3a3a3a; }
     @media (max-width: 480px) {
-      .card { width: 100%; border-radius: 0; }
+      .card {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        min-height: 100dvh;
+      }
+      .page { min-height: 100dvh; }
       .cover-name-row h1 { font-size: 38px; }
-      .countdown-banner { padding: 8px 12px; gap: 8px; }
-      .cd-box { width: 34px; height: 34px; font-size: 18px; }
-      .cd-sep { font-size: 16px; margin-bottom: 12px; }
+      .cover { height: 350px; } /* Hauteur réduite sur mobile */
     }
   </style>
 </head>
@@ -563,6 +320,7 @@
 
 <div class="page">
 
+  <!-- Fond flou (Motif) -->
   <img
     class="bg-blur"
     src="assert/pp.jpeg"
@@ -571,518 +329,89 @@
 
   <div class="card">
 
-    <!-- COVER -->
+    <!-- COVER : Uniquement la partie supérieure -->
     <div class="cover">
       <img
         class="cover-photo"
         src="assert/pp.jpeg"
-        alt="Juicylilie cover"
-        style="object-position: center 100%;"
+        alt="Lola cover"
       >
+      
+      <!-- NOUVEAU BADGE ONLINE (Coin supérieur gauche) -->
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        Online
+      </div>
+
       <div class="cover-info">
         <div class="cover-name-row">
-          <h1>Lilie</h1>
+          <h1>Lola</h1>
           <img
             class="blue-tick"
             src="https://assets.linkscale.to/icons/blue-tick/icon-blue-tick.png"
             alt="verified"
           >
         </div>
-        <div class="online-badge">
-          <div class="dot-wrap">
-            <div class="dot-ping"></div>
-            <div class="dot"></div>
-          </div>
-          <span>Online</span>
-        </div>
+        <div class="username">@lolasakura</div>
       </div>
     </div>
 
     <!-- SOCIALS -->
     <div class="socials">
-      <a
-        class="social-btn"
-        href="https://www.instagram.com/itslilieoff"
-        target="_blank" rel="nofollow noopener noreferrer"
-        aria-label="Instagram"
-      >
-        <img src="https://assets.linkscale.to/instagram-icon-color.png" alt="Instagram">
-      </a>
-      <a
-        class="social-btn"
-        href="https://t.me/+_Ps3gmBxI_EyOTM0"
-        target="_blank" rel="nofollow noopener noreferrer"
-        aria-label="Telegram"
-      >
-        <img src="https://assets.linkscale.to/telegram-icon-color.png" alt="Telegram">
-      </a>
-       <!--  <a
-        class="social-btn shake"
-        href="https://www.reveal.me/juicylilie/e9cdwe"
-        target="_blank" rel="nofollow noopener noreferrer"
-        aria-label="Reveal"
-      >
-        <img src="assert/reveal.jpeg" alt="Reveal">
-      </a> -->
-    </div> 
-
-
-    <!-- LINK CARDS -->
-    <div class="links-grid">
-
-      <!-- Card 2: Secret Garden -->
-      <a
-        class="link-card sensitive-card"
-        href="#"
-        role="button"
-        data-target="mym"
-        data-label="Mym"
-      >
-        <img
-          class="card-bg"
-          src="assert/secret.jpeg"
-          alt="Secret Garden"
-          style="object-position: center 100%;"
-        >
-        <div class="card-gradient"></div>
-        <div class="card-text">
-          <h3>Secret Garden 🔥</h3>
-          <p></p>
-        </div>
-
-        <div class="sensitive-overlay">
-          <div class="sensitive-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7A9.97 9.97 0 014.02 8.971m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-            </svg>
-            <span>Contenu sensible</span>
-          </div>
-        </div>
+      <!-- Instagram -->
+      <a class="social-btn" href="https://www.instagram.com/callme.loola" target="_blank" rel="nofollow noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
       </a>
 
-      <!-- Card 1: Exclusive Content -->
-      <a
-        class="link-card sensitive-card"
-        href="#"
-        role="button"
-        data-target="of"
-        data-label="OF"
-      >
-        <img
-          class="card-bg"
-          src="assert/exclusif.jpeg"
-          alt="Exclusive Content"
-          style="object-position: center 100%;"
-        >
-        <div class="card-gradient"></div>
-        <div class="card-text">
-          <h3>Exclusive Content 🌶️</h3>
-          <p></p>
-        </div>
-
-        <div class="sensitive-overlay">
-          <div class="sensitive-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7A9.97 9.97 0 014.02 8.971m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-            </svg>
-            <span>Contenu sensible</span>
-          </div>
-        </div>
+      <!-- Threads -->
+      <a class="social-btn" href="https://www.threads.com/@callme.loola" target="_blank" rel="nofollow noopener noreferrer" aria-label="Threads">
+        <svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
       </a>
 
+      <!-- TikTok -->
+      <a class="social-btn" href="https://www.tiktok.com/@callme.loola" target="_blank" rel="nofollow noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.61-5.56-.02-.33-.02-.67-.01-1 0-3.22 2.02-6.16 5.06-7.18 1.13-.38 2.34-.51 3.52-.37v4.02c-.53-.12-1.08-.11-1.6.03-1.39.37-2.5 1.63-2.63 3.08-.02.28-.03.56-.01.84.15 1.63 1.5 3.02 3.14 3.17 1.3.12 2.59-.57 3.23-1.7.36-.63.49-1.35.47-2.07-.02-4.9 0-9.79-.01-14.68z"/></svg>
+      </a>
     </div>
 
+    <!-- Compteur d'abonnés -->
+    <p class="followers">590 Total Followers</p>
+
+    <!-- ZONE CENTRALE : Carte Telegram -->
+    <div class="main-content">
+      <div class="cards-stack">
+        <a
+          class="telegram-card"
+          href="https://t.me/lolaSakura"
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          data-label="Telegram"
+        >
+          <div class="tg-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+          </div>
+          <div class="tg-text">
+            <h3>Jardin secret 🔥</h3>
+            <p>Rejoins-moi sur Telegram</p>
+          </div>
+          <div class="tg-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Copyright -->
     <div class="page-footer">
-      <a href="https://linkscale.to/report" target="_blank" rel="noopener noreferrer">Report</a>
-      <a href="https://linkscale.to/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+      <p class="copyright">© 2026</p>
     </div>
 
   </div>
 </div>
-
-
-<!-- ─── MODALE : avertissement âge + vérification humaine ─── -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
-
-  <!-- Étape 1 : avertissement + âge -->
-  <div class="gate-step" data-step="age">
-    <div class="gate-box">
-      <div class="gate-icon" aria-hidden="true">18+</div>
-      <h2 id="gate-title">Contenu sensible</h2>
-      <p>Le contenu que tu t'apprêtes à consulter est sensible et strictement réservé à un public adulte.</p>
-      <div class="gate-question">As-tu 18 ans ou plus ?</div>
-      <div class="gate-actions">
-        <button type="button" class="gate-btn primary" id="age-yes">Oui, j'ai 18 ans ou plus</button>
-        <button type="button" class="gate-btn secondary" id="age-no">Non, je suis mineur</button>
-      </div>
-      <button type="button" class="gate-close" data-close>Annuler</button>
-    </div>
-  </div>
-
-  <!-- Étape 1 bis : accès refusé -->
-  <div class="gate-step" data-step="denied">
-    <div class="gate-box">
-      <div class="gate-icon" aria-hidden="true">✕</div>
-      <h2>Accès refusé</h2>
-      <p>Ce contenu est réservé aux personnes majeures. Tu ne peux pas y accéder.</p>
-      <div class="gate-actions" style="margin-top:20px">
-        <button type="button" class="gate-btn primary" id="go-back">Retourner à la page précédente</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Étape 2 : vérification humaine Cloudflare Turnstile -->
-  <div class="gate-step" data-step="check">
-    <div class="check-box">
-      <h2>Just checking...</h2>
-      <p>Confirming you're a person. This only takes a moment.</p>
-      <div class="ts-wrap"><div id="ts-widget"><span class="ts-loading">Chargement…</span></div></div>
-      <div class="check-msg" id="check-msg" role="status" aria-live="polite"></div>
-      <button type="button" class="btn-main" id="check-continue" disabled>Continue</button>
-      <button type="button" class="gate-close" data-close>Annuler</button>
-    </div>
-  </div>
-</div>
-
-<!-- Première page affichée dans le navigateur intégré d'une application : c'est d'ici qu'on en sort -->
-<div class="splash" id="splash" hidden>
-  <img class="splash-avatar" src="assert/pp.jpeg" alt="">
-  <div class="splash-name">Lilie</div>
-  <button type="button" class="splash-btn" id="splash-go">More of Me!</button>
-</div>
-
-<script>
-  // ── Countdown (ne tourne que si le bandeau existe dans la page) ──
-  (function() {
-    const hEl = document.getElementById('cd-h');
-    const mEl = document.getElementById('cd-m');
-    const sEl = document.getElementById('cd-s');
-    if (!hEl || !mEl || !sEl) return;
-
-    const endTime = Date.now() + (24 * 3600 + 0 * 60) * 1000;
-    function pad(n) { return String(n).padStart(2, '0'); }
-
-    function tick() {
-      const diff = Math.max(0, endTime - Date.now());
-      hEl.textContent = pad(Math.floor(diff / 3600000));
-      mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
-      sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
-      if (diff > 0) setTimeout(tick, 200);
-    }
-    tick();
-  })();
-
-  // ── Cartes sensibles ──
-  // 1er clic : la carte se floute + badge "Contenu sensible"
-  // 2e clic  : ouverture de la modale (âge → vérification Turnstile)
-  // La destination finale n'est fournie par le serveur qu'après une
-  // validation Turnstile réussie côté serveur.
-  (function() {
-    var TURNSTILE_SITE_KEY = '0x4AAAAAAGLo6STJXK59b9To';
-
-    var gate = document.getElementById('gate');
-    var steps = gate.querySelectorAll('.gate-step');
-    var msg = document.getElementById('check-msg');
-    var btn = document.getElementById('check-continue');
-    var cards = document.querySelectorAll('.sensitive-card');
-    var currentlyRevealed = null;
-    var pendingTarget = null;
-    var pendingLabel = null;
-    var widgetId = null;
-    var token = null;
-    var busy = false;
-    var autoSubmit = true; // redirection automatique après vérification réussie
-    var lastFocus = null;
-
-    // ── Navigateur intégré d'une application : on ouvre le vrai navigateur directement ──
-    function detectInApp() {
-      var ua = navigator.userAgent || '';
-      var apps = [
-        ['Threads', /Barcelona/i], ['Instagram', /Instagram/i], ['Facebook', /FBAN|FBAV|FB_IAB|FBIOS/i],
-        ['TikTok', /TikTok|musical_ly|BytedanceWebview|Bytedance/i], ['Snapchat', /Snapchat/i],
-        ['X', /Twitter/i], ['LinkedIn', /LinkedInApp/i], ['Pinterest', /Pinterest/i],
-        ['Telegram', /Telegram/i], ['Line', /\bLine\//i], ['WeChat', /MicroMessenger/i]
-      ];
-      for (var i = 0; i < apps.length; i++) if (apps[i][1].test(ua)) return { name: apps[i][0] };
-      if (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua)) return { name: null };   // WebView iOS
-      if (/Android/.test(ua) && /; wv\)/.test(ua)) return { name: null };                // WebView Android
-      return null;
-    }
-    var APP = detectInApp();
-    var pendingExternal = null;
-    var exitAttempt = 0;
-
-    function externalUrl(target) {
-      var u = new URL(location.href);
-      u.search = ''; u.hash = '';
-      if (target) u.searchParams.set('go', target);
-      return u.toString();
-    }
-
-    function exitMethods(url) {
-      var ua = navigator.userAgent || '';
-      var enc = encodeURIComponent(url);
-      var u = new URL(url);
-      if (/Android/i.test(ua)) {
-        var base = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=' + u.protocol.replace(':', '');
-        return [base + ';package=com.android.chrome;end', base + ';end'];
-      }
-      if (/iPhone|iPad|iPod/i.test(ua)) {
-        var safari = url.replace(/^https:/, 'x-safari-https:').replace(/^http:/, 'x-safari-http:');
-        var chrome = url.replace(/^https:/, 'googlechromes:').replace(/^http:/, 'googlechrome:');
-        // Instagram ignore x-safari-https : il comprend son propre schéma « extbrowser »
-        if (APP && APP.name === 'Instagram') return ['instagram://extbrowser/?url=' + enc, safari, chrome];
-        if (APP && APP.name === 'Threads') return ['barcelona://extbrowser/?url=' + enc, safari, chrome];
-        return [safari, chrome];
-      }
-      return [url];
-    }
-
-    function launch(out) {
-      try { window.location.href = out; } catch (e) {}
-    }
-
-    // Lance l'ouverture ; chaque nouveau tap sur la même cible essaie la méthode suivante
-    function openLeave(href) {
-      if (href !== pendingExternal) exitAttempt = 0;
-      pendingExternal = href;
-      var methods = exitMethods(href);
-      var out = methods[exitAttempt % methods.length];
-      exitAttempt++;
-      document.documentElement.setAttribute('data-external', out);
-      launch(out);
-    }
-
-    function showStep(name) {
-      steps.forEach(function(s) { s.classList.toggle('active', s.getAttribute('data-step') === name); });
-      var first = gate.querySelector('.gate-step.active button');
-      if (first) first.focus({ preventScroll: true });
-    }
-
-    function openGate(target, label) {
-      if (APP) { openLeave(externalUrl(target)); return; }
-      pendingTarget = target;
-      pendingLabel = label;
-      autoSubmit = true;
-      lastFocus = document.activeElement;
-      gate.hidden = false;
-      gate.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      showStep('age');
-    }
-
-    function closeGate() {
-      gate.classList.remove('open');
-      gate.hidden = true;
-      document.body.style.overflow = '';
-      pendingTarget = null;
-      resetWidget();
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    }
-
-    function setMsg(text, type) {
-      msg.textContent = text || '';
-      msg.className = 'check-msg' + (type ? ' ' + type : '');
-    }
-
-    // ── Chargement du script Turnstile (rendu explicite) ──
-    var tsReady = null;
-    function loadTurnstile() {
-      if (tsReady) return tsReady;
-      tsReady = new Promise(function(resolve, reject) {
-        if (window.turnstile) return resolve(window.turnstile);
-        window.__onTurnstileLoad = function() { resolve(window.turnstile); };
-        var sc = document.createElement('script');
-        sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onTurnstileLoad';
-        sc.async = true;
-        sc.defer = true;
-        sc.onerror = function() { tsReady = null; reject(new Error('turnstile-load')); };
-        document.head.appendChild(sc);
-      });
-      return tsReady;
-    }
-
-    function resetWidget() {
-      token = null;
-      btn.disabled = true;
-      if (window.turnstile && widgetId !== null) {
-        try { window.turnstile.reset(widgetId); } catch (e) {}
-      }
-    }
-
-    function startCheck() {
-      showStep('check');
-      setMsg('');
-      token = null;
-      btn.disabled = true;
-      btn.textContent = 'Continue';
-
-      loadTurnstile().then(function(ts) {
-        if (widgetId !== null) { ts.reset(widgetId); return; }
-        document.getElementById('ts-widget').innerHTML = '';
-        widgetId = ts.render('#ts-widget', {
-          sitekey: TURNSTILE_SITE_KEY,
-          theme: 'dark',
-          size: 'flexible',
-          action: 'adult-gate',
-          callback: function(t) {
-            token = t;
-            btn.disabled = busy;
-            setMsg('');
-            if (autoSubmit) submitToken();
-          },
-          'expired-callback': function() {
-            token = null;
-            btn.disabled = true;
-            setMsg('La vérification a expiré. Merci de la refaire.', 'error');
-          },
-          'error-callback': function(code) {
-            token = null;
-            btn.disabled = true;
-            var c = String(code || '');
-            var hint = '';
-            if (c.indexOf('110200') === 0) hint = ' (domaine non autorisé pour cette clé Turnstile)';
-            else if (c.indexOf('1101') === 0 || c.indexOf('400020') === 0) hint = ' (clé publique Turnstile invalide)';
-            setMsg('La vérification n\'a pas pu aboutir' + hint + '. Réessaie. Code : ' + (c || 'inconnu'), 'error');
-            return true;
-          }
-        });
-      }).catch(function() {
-        setMsg('Impossible de charger la vérification. Vérifie ta connexion puis réessaie.', 'error');
-        btn.disabled = false;
-        btn.textContent = 'Réessayer';
-      });
-    }
-
-    btn.addEventListener('click', function() {
-      if (busy) return;
-      // Échec de chargement du widget → nouvelle tentative
-      if (!token) { tsReady = null; startCheck(); return; }
-      submitToken();
-    });
-
-    function submitToken() {
-      if (busy || !token) return;
-      busy = true;
-      btn.disabled = true;
-      btn.textContent = 'Vérification…';
-      setMsg('');
-
-      fetch('/api/verify-turnstile', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: token, target: pendingTarget })
-      })
-        .then(function(res) {
-          return res.json().catch(function() { return {}; }).then(function(data) {
-            return { ok: res.ok, data: data };
-          });
-        })
-        .then(function(r) {
-          if (r.ok && r.data && r.data.success && r.data.url) {
-            setMsg('Vérification réussie. Redirection…', 'ok');
-            if (typeof fbq !== 'undefined') {
-              fbq('track', 'Lead', { content_name: pendingLabel || 'link', content_category: 'sensitive_content' });
-            }
-            window.location.assign(r.data.url);
-            return;
-          }
-          throw new Error((r.data && r.data.error) || 'La vérification a échoué. Merci de réessayer.');
-        })
-        .catch(function(err) {
-          var text = err && err.message && err.message !== 'Failed to fetch'
-            ? err.message
-            : 'Erreur réseau pendant la vérification. Merci de réessayer.';
-          setMsg(text, 'error');
-          // Un jeton Turnstile n'est utilisable qu'une fois : on relance le widget.
-          // Après un échec, plus d'envoi automatique (évite une boucle) : clic sur Continue.
-          autoSubmit = false;
-          resetWidget();
-          btn.textContent = 'Continue';
-        })
-        .finally(function() { busy = false; });
-    }
-
-    document.getElementById('age-yes').addEventListener('click', startCheck);
-    document.getElementById('age-no').addEventListener('click', function() { showStep('denied'); });
-    document.getElementById('go-back').addEventListener('click', function() {
-      var ref = document.referrer;
-      var external = ref && ref.indexOf(location.origin) !== 0;
-      if (external) { window.location.href = ref; return; }
-      if (history.length > 1) { history.back(); return; }
-      closeGate();
-    });
-    gate.querySelectorAll('[data-close]').forEach(function(b) { b.addEventListener('click', closeGate); });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && gate.classList.contains('open')) closeGate();
-    });
-
-    cards.forEach(function(card) {
-      card.addEventListener('click', function(e) {
-        e.preventDefault();
-
-        // Carte déjà floutée → ouverture de la modale
-        if (card.classList.contains('revealed')) {
-          card.classList.remove('revealed');
-          currentlyRevealed = null;
-          openGate(card.getAttribute('data-target'), card.getAttribute('data-label'));
-          return;
-        }
-
-        if (currentlyRevealed && currentlyRevealed !== card) {
-          currentlyRevealed.classList.remove('revealed');
-        }
-        card.classList.add('revealed');
-        currentlyRevealed = card;
-      });
-    });
-
-    // Dans une application : tout lien sortant (réseaux, mentions…) ouvre aussi le vrai navigateur
-    document.addEventListener('click', function(e) {
-      if (!APP) return;
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || a.classList.contains('sensitive-card')) return;
-      if (!/^https?:/i.test(a.href) || a.origin === location.origin) return;
-      e.preventDefault();
-      openLeave(a.href);
-    }, true);
-
-    // Arrivée dans le vrai navigateur avec ?go=… : on ouvre directement la vérification de la bonne carte
-    (function() {
-      var params = new URLSearchParams(location.search);
-      var go = params.get('go');
-      if (!go) return;
-      history.replaceState(null, '', location.pathname);
-      if (APP) return;
-      var card = document.querySelector('.sensitive-card[data-target="' + go.replace(/[^\w-]/g, '') + '"]');
-      if (card) openGate(card.getAttribute('data-target'), card.getAttribute('data-label'));
-    })();
-
-    // ── Première page (splash) : dans une application, c'est d'ici qu'on sort, au tap sur le bouton ──
-    (function() {
-      var splash = document.getElementById('splash');
-      if (!APP) return;
-      splash.hidden = false;
-      document.body.style.overflow = 'hidden';
-      var left = false, taps = 0;
-      document.addEventListener('visibilitychange', function() { if (document.hidden) left = true; });
-      // La sortie (et donc le dialogue de l'application) ne se lance qu'au tap sur le bouton
-      document.getElementById('splash-go').addEventListener('click', function() {
-        taps++;
-        openLeave(externalUrl());       // chaque tap essaie la méthode suivante
-        // Si plusieurs essais échouent et que l'application nous garde, l'index prend le relais
-        if (taps >= 3) setTimeout(function() {
-          if (left) return;
-          splash.classList.add('out');
-          document.body.style.overflow = '';
-          setTimeout(function() { splash.hidden = true; }, 380);
-        }, 2500);
-      });
-    })();
-  })();
-</script>
 
 </body>
 </html>
